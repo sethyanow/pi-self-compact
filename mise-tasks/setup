@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+#MISE description="Install the pinned tools and the pre-commit hook"
+mise generate git-pre-commit --write

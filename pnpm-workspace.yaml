@@ -1,0 +1,3 @@
+# An indirect dependency of pi. Typechecking does not need its install script.
+allowBuilds:
+  protobufjs: false

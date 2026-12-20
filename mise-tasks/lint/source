@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+#MISE description="Lint the source with Oxlint"
+#MISE sources=[
+#MISE   "**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
+#MISE   "**/tsconfig*.json",
+#MISE   ".oxlintrc.json",
+#MISE   "package.json",
+#MISE   "pnpm-lock.yaml",
+#MISE   "mise.toml",
+#MISE   "!@gitignore",
+#MISE   "!**/node_modules/**",
+#MISE ]
+pnpm exec oxlint --disable-nested-config .

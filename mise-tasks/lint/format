@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+#MISE description="Check formatting with Biome"
+#MISE sources=[
+#MISE   "**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,json,jsonc,css,scss,graphql,gql,md,yml,yaml}",
+#MISE   "mise.toml",
+#MISE   "!@gitignore",
+#MISE   "!**/node_modules/**",
+#MISE ]
+pnpm exec biome format .
