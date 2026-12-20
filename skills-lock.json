@@ -1,0 +1,33 @@
+{
+  "skills": {
+    "code-review": {
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
+      "computedHash": "0754aabfc90c431bd4c6136283c4f950deaec881673747d2e4ea01c5d6081e39",
+      "skillPath": "skills/engineering/code-review/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "pr": {
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
+      "computedHash": "a66195583d0f9323004cdd4da169f93449071f29023671f3e31a916e740f6861",
+      "skillPath": "skills/engineering/pr/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "tdd": {
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
+      "computedHash": "e3e0f78ff1c2d52ffefa0378baa1e80e129d359288cf9a56f4e59afcd2aac86c",
+      "skillPath": "skills/engineering/tdd/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "writing-for-agents": {
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
+      "computedHash": "e79a2476b2417b228922453478d9505a6b9af19f3a412e560728ce62ed3555ca",
+      "skillPath": "skills/productivity/writing-for-agents/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

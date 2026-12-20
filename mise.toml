@@ -1,0 +1,12 @@
+min_version = "2026.11.12"
+
+[settings]
+experimental = true
+
+[tools]
+node = "26.13.1"
+pnpm = "12.21.0"
+
+[deps.pnpm]
+auto = true
+run = "pnpm install --frozen-lockfile"

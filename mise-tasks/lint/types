@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+#MISE description="Typecheck with tsc"
+#MISE sources=[
+#MISE   "**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
+#MISE   "**/tsconfig*.json",
+#MISE   "package.json",
+#MISE   "pnpm-lock.yaml",
+#MISE   "mise.toml",
+#MISE   "!@gitignore",
+#MISE   "!**/node_modules/**",
+#MISE ]
+pnpm exec tsc --noEmit

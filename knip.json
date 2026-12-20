@@ -1,0 +1,23 @@
+{
+  "$schema": "./node_modules/knip/schema.json",
+  "entry": ["index.ts"],
+  "project": [
+    "**/*.{js,mjs,cjs,jsx,ts,tsx,mts,cts}",
+    "!.agent/**",
+    "!.agents/**",
+    "!.claude/**",
+    "!.codex/**",
+    "!.continue/**",
+    "!.cursor/**",
+    "!.gemini/**",
+    "!.opencode/**",
+    "!.pi/**",
+    "!.roo/**",
+    "!.windsurf/**"
+  ],
+  "node": {
+    "entry": ["**/*.test.ts"]
+  },
+  "ignoreDependencies": ["@biomejs/biome", "oxlint", "oxlint-tsgolint"],
+  "ignore": ["tools/oxlint/anti-slop/**"]
+}

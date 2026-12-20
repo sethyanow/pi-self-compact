@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+#MISE description="Apply formatting with Biome"
+pnpm exec biome format --write .

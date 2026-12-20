@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+#MISE description="Run every lint check and the tests"
+#MISE depends=["lint", "test"]

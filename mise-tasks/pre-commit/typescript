@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+#MISE description="Check the staged TypeScript files"
+staged() {
+  files=()
+  while IFS= read -r -d '' file; do files+=("$file"); done < <(git diff --cached --name-only -z --diff-filter=d -- "$@")
+}
+code=('*.js' '*.jsx' '*.mjs' '*.cjs' '*.ts' '*.tsx' '*.mts' '*.cts')
+failed=0
+staged "${code[@]}"
+if [ ${#files[@]} -gt 0 ]; then
+  pnpm exec oxlint --disable-nested-config --no-error-on-unmatched-pattern -- "${files[@]}" || failed=1
+fi
+staged "${code[@]}" '*.json' '*.jsonc' '*.css' '*.scss' '*.graphql' '*.gql' '*.md' '*.yml' '*.yaml'
+if [ ${#files[@]} -gt 0 ]; then
+  pnpm exec biome format --no-errors-on-unmatched -- "${files[@]}" || failed=1
+fi
+exit "$failed"
