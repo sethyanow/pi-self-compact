@@ -1,6 +1,6 @@
 # pi-self-compact
 
-![pi-self-compact: compact the context, recall the exact words](docs/hero.svg)
+![Compact the context. Recall the exact words. A conversation folds into a summary, and the handoff reaches back to one exact message.](docs/hero.svg)
 
 A pi extension that lets the agent compact its own context. The agent writes a handoff to itself while it still remembers the details. Pi compacts as usual, and the agent gets the handoff back word for word.
 
