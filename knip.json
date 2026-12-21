@@ -18,6 +18,6 @@
   "node": {
     "entry": ["**/*.test.ts"]
   },
-  "ignoreDependencies": ["@biomejs/biome", "oxlint", "oxlint-tsgolint"],
+  "ignoreDependencies": ["oxlint", "oxlint-tsgolint"],
   "ignore": ["tools/oxlint/anti-slop/**"]
 }

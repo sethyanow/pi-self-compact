@@ -15,6 +15,7 @@
       "!.continue",
       "!.cursor",
       "!.gemini",
+      "!.github/workflows/pullfrog.yml",
       "!.opencode",
       "!.pi",
       "!.roo",
