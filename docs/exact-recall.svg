@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="516" viewBox="0 0 800 516" role="img" aria-labelledby="title desc">
+  <title id="title">A summary loses an exception, and recall_context gets the exact words back</title>
+  <desc id="desc">An invented session. The user asks to rename user_id to account_id in every table except audit_log, because auditors query that column by its old name. Pi compacts. From Pi's summary alone, the agent would rename audit_log too and break the auditors' queries. The agent's handoff cites entry 4e1a07b2, so the agent calls recall_context with that id, reads the request word for word, and leaves audit_log alone.</desc>
+  <style>
+    .page { fill: #f6f8fa; }
+    .box { fill: #ffffff; stroke: #d0d7de; }
+    .cited { fill: #ffffff; stroke: #0969da; }
+    .rule { stroke: #d0d7de; stroke-dasharray: 4 4; }
+    .pill { fill: #f6f8fa; stroke: #d0d7de; }
+    .bad { fill: #ffebe9; stroke: #ff8182; }
+    .good { fill: #dafbe1; stroke: #4ac26b; }
+    .head { fill: #59636e; font: 600 13px system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .label { fill: #59636e; font: 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .text { fill: #1f2328; font: 13px system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .code { fill: #1f2328; font: 12.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .muted { fill: #59636e; font: italic 12.5px system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .id { fill: #0969da; }
+    .bad-text { fill: #82071e; font: 600 13px system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .good-text { fill: #116329; font: 600 13px system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .arrow { stroke: #8c959f; stroke-width: 1.5; fill: none; }
+    .tip { fill: #8c959f; }
+    @media (prefers-color-scheme: dark) {
+      .page { fill: #161b22; }
+      .box, .cited { fill: #0d1117; }
+      .box { stroke: #30363d; }
+      .cited { stroke: #4493f8; }
+      .rule { stroke: #30363d; }
+      .pill { fill: #161b22; stroke: #30363d; }
+      .bad { fill: #25171c; stroke: #da3633; }
+      .good { fill: #12261e; stroke: #2ea043; }
+      .head, .label, .muted { fill: #9198a1; }
+      .text, .code { fill: #e6edf3; }
+      .id { fill: #4493f8; }
+      .bad-text { fill: #ffa198; }
+      .good-text { fill: #7ee787; }
+      .arrow { stroke: #6e7681; }
+      .tip { fill: #6e7681; }
+    }
+  </style>
+  <rect class="page" width="800" height="516" rx="8"/>
+
+  <text class="head" x="16" y="32">Earlier in the session</text>
+  <rect class="box" x="16.5" y="44.5" width="767" height="78" rx="6"/>
+  <text class="label" x="30" y="69">user · <tspan class="id">4e1a07b2</tspan></text>
+  <text class="text" x="30" y="96">Rename user_id to account_id in every table <tspan font-weight="600">except audit_log</tspan>.</text>
+  <text class="text" x="30" y="114">The auditors query that column by its old name.</text>
+
+  <path class="rule" d="M16 152 H784"/>
+  <rect class="pill" x="340.5" y="140.5" width="119" height="24" rx="12"/>
+  <text class="head" x="400" y="157" text-anchor="middle">Pi compacts</text>
+
+  <text class="head" x="16" y="194">From Pi's summary alone</text>
+  <text class="head" x="408" y="194">With the handoff and recall_context</text>
+
+  <rect class="box" x="16.5" y="206.5" width="375" height="78" rx="6"/>
+  <text class="label" x="30" y="231">Pi's summary</text>
+  <text class="text" x="30" y="258">The user wants user_id renamed to account_id</text>
+  <text class="text" x="30" y="276">across the schema.</text>
+
+  <text class="muted" x="204" y="376" text-anchor="middle">The exception is gone,</text>
+  <text class="muted" x="204" y="394" text-anchor="middle">and nothing points back to it.</text>
+
+  <rect class="cited" x="408.5" y="206.5" width="375" height="78" rx="6"/>
+  <text class="label" x="422" y="231">The agent's handoff</text>
+  <text class="text" x="422" y="258">Column rename: the user named an exception</text>
+  <text class="text" x="422" y="276">in <tspan class="code id">4e1a07b2</tspan>. Recall it before editing.</text>
+
+  <rect class="box" x="408.5" y="304.5" width="375" height="136" rx="6"/>
+  <text class="code" x="422" y="330">recall_context({ ids: [<tspan class="id">"4e1a07b2"</tspan>] })</text>
+  <path class="rule" d="M409 343 H783"/>
+  <text class="label" x="422" y="364">user · <tspan class="id">4e1a07b2</tspan></text>
+  <text class="text" x="422" y="388">Rename user_id to account_id in every table</text>
+  <text class="text" x="422" y="406"><tspan font-weight="600">except audit_log</tspan>. The auditors query that</text>
+  <text class="text" x="422" y="424">column by its old name.</text>
+
+  <rect class="bad" x="16.5" y="458.5" width="375" height="42" rx="6"/>
+  <circle cx="38" cy="479.5" r="8" fill="#cf222e"/>
+  <path d="M34.5 476 l7 7 M41.5 476 l-7 7" stroke="#ffffff" stroke-width="1.8"/>
+  <text class="bad-text" x="54" y="484">Renames audit_log too. Audit queries break.</text>
+
+  <rect class="good" x="408.5" y="458.5" width="375" height="42" rx="6"/>
+  <circle cx="430" cy="479.5" r="8" fill="#1f883d"/>
+  <path d="M426 479.5 l3 3 l5.5 -6" stroke="#ffffff" stroke-width="1.8" fill="none"/>
+  <text class="good-text" x="446" y="484">Renames the rest and leaves audit_log alone.</text>
+
+  <path class="arrow" d="M204 289 V350"/>
+  <path class="arrow" d="M204 404 V450"/>
+  <path class="tip" d="M204 454 l-4 -7 h8 z"/>
+  <path class="arrow" d="M596 289 V296"/>
+  <path class="tip" d="M596 300 l-4 -7 h8 z"/>
+  <path class="arrow" d="M596 445 V450"/>
+  <path class="tip" d="M596 454 l-4 -7 h8 z"/>
+</svg>

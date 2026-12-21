@@ -21,7 +21,9 @@
     "src/*.ts",
     "!src/*.test.ts",
     "prompts/handoff.md",
-    "docs/configuration.md"
+    "docs/configuration.md",
+    "docs/exact-recall.svg",
+    "docs/hero.svg"
   ],
   "packageManager": "pnpm@12.21.0",
   "peerDependencies": {
