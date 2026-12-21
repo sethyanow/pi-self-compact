@@ -1,5 +1,7 @@
 # pi-self-compact
 
+![pi-self-compact: compact the context, recall the exact words](docs/hero.svg)
+
 A pi extension that lets the agent compact its own context. The agent writes a handoff to itself while it still remembers the details. Pi compacts as usual, and the agent gets the handoff back word for word.
 
 It needs no service, no key and no other package. It is based on [self-compact-pi-agent](https://github.com/disler/self-compact-pi-agent) by IndyDevDan.
@@ -19,7 +21,7 @@ Pi 1.8 or later loads it as it is, with no `pnpm install`. `pi -e git:github.com
 3. **Warning, at 75%:** the agent is asked to finish its step and write the handoff. If it stops without one, it is asked once more.
 4. **After the compaction:** the agent goes on by itself when it has work left, and it can read back what the handoff cites. It stays stopped when the work is finished or waits for you.
 
-![An invented example. Pi's summary drops the numbers of a retry rule, and the handoff cites the entry ID, so recall_context returns the rule word for word.](https://raw.githubusercontent.com/sethyanow/pi-self-compact/main/docs/exact-recall.svg)
+![An invented example. Pi's summary drops an exception to a column rename. The handoff cites the entry ID, so recall_context returns the request word for word and the agent leaves audit_log alone.](docs/exact-recall.svg)
 
 `recall_context` reads full exchanges by entry ID. If you set a hard stop, only `self_compact`, `view_context` and `recall_context` previews are allowed until compaction. When Pi exposes only `codemode`, blocking `codemode` can leave `self_compact` as the only accessible tool.
 

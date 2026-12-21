@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="240" viewBox="0 0 800 240" role="img" aria-labelledby="title desc">
+  <title id="title">pi-self-compact: compact the context, recall the exact words</title>
+  <desc id="desc">A conversation folds into a small summary. One earlier message stays lit, and an arc from the agent's handoff reaches back to it by its entry id.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" class="sky-a"/>
+      <stop offset="1" class="sky-b"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .sky-a { stop-color: #f6f8fa; }
+    .sky-b { stop-color: #ddf4ff; }
+    .frame { stroke: #d0d7de; }
+    .said { fill: #8c959f; opacity: 0.28; }
+    .asked { fill: #0969da; opacity: 0.22; }
+    .lit { fill: #0969da; }
+    .fold { stroke: #8c959f; stroke-width: 1.5; fill: none; opacity: 0.6; }
+    .card { fill: #ffffff; stroke: #d0d7de; }
+    .bar { fill: #d0d7de; }
+    .arc { stroke: #0969da; stroke-width: 2; fill: none; stroke-dasharray: 6 5; }
+    .tip { fill: #0969da; }
+    .chip { fill: #ffffff; stroke: #0969da; }
+    .name { fill: #1f2328; font: 600 32px system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .line { fill: #59636e; font: 16px system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mono { fill: #59636e; font: 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .id { fill: #0969da; }
+    @media (prefers-color-scheme: dark) {
+      .sky-a { stop-color: #0d1117; }
+      .sky-b { stop-color: #0c2d6b; }
+      .frame { stroke: #30363d; }
+      .said { fill: #6e7681; opacity: 0.35; }
+      .asked { fill: #4493f8; opacity: 0.25; }
+      .lit { fill: #4493f8; }
+      .fold { stroke: #6e7681; }
+      .card { fill: #161b22; stroke: #30363d; }
+      .bar { fill: #30363d; }
+      .arc { stroke: #4493f8; }
+      .tip { fill: #4493f8; }
+      .chip { fill: #0d1117; stroke: #4493f8; }
+      .name { fill: #e6edf3; }
+      .line, .mono { fill: #9198a1; }
+      .id { fill: #4493f8; }
+    }
+  </style>
+  <rect width="800" height="240" rx="12" fill="url(#sky)"/>
+  <rect class="frame" x="0.5" y="0.5" width="799" height="239" rx="12" fill="none"/>
+
+  <rect class="said" x="40" y="30" width="150" height="14" rx="7"/>
+  <rect class="asked" x="132" y="54" width="120" height="14" rx="7"/>
+  <rect class="said" x="40" y="78" width="176" height="14" rx="7"/>
+  <rect class="lit" x="96" y="102" width="156" height="14" rx="7"/>
+  <rect class="said" x="40" y="126" width="132" height="14" rx="7"/>
+  <rect class="said" x="40" y="150" width="190" height="14" rx="7"/>
+  <rect class="asked" x="150" y="174" width="102" height="14" rx="7"/>
+  <rect class="said" x="40" y="198" width="160" height="14" rx="7"/>
+
+  <path class="fold" d="M270 30 C292 30 292 121 306 121 C292 121 292 212 270 212"/>
+
+  <rect class="card" x="316.5" y="98.5" width="92" height="46" rx="8"/>
+  <rect class="bar" x="330" y="112" width="64" height="7" rx="3.5"/>
+  <rect class="bar" x="330" y="125" width="42" height="7" rx="3.5"/>
+
+  <path class="arc" d="M466 199 C410 228 330 214 290 160 C276 140 272 124 262 112"/>
+  <path class="tip" d="M257 106 l10 2 l-6 7 z"/>
+
+  <text class="name" x="466" y="92">pi-self-compact</text>
+  <text class="line" x="466" y="124">Compact the context.</text>
+  <text class="line" x="466" y="148">Recall the exact words.</text>
+  <rect class="chip" x="466.5" y="180.5" width="172" height="28" rx="14"/>
+  <text class="mono" x="482" y="199">handoff → <tspan class="id">4e1a07b2</tspan></text>
+</svg>

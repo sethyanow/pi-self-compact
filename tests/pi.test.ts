@@ -168,11 +168,13 @@ for (const codemode of ["off", "on", "only"] as const) {
   });
 }
 
-test("the package archive holds the extension, its handoff prompt, its license and the configuration page its README links to", () => {
+test("the package archive holds the extension, its handoff prompt, its license and the page and pictures its README links to", () => {
   assert.deepEqual(ARCHIVE.files.toSorted(), [
     "LICENSE",
     "README.md",
     "docs/configuration.md",
+    "docs/exact-recall.svg",
+    "docs/hero.svg",
     "index.ts",
     "package.json",
     "prompts/handoff.md",
