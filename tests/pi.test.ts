@@ -3,14 +3,32 @@ import { execFile } from "node:child_process";
 import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { type TestContext, test } from "node:test";
+import { after, type TestContext, test } from "node:test";
 import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
 
 import { REQUESTS_VARIABLE, SCRIPT_VARIABLE, type ScriptedStep } from "./support/scripted-model.ts";
 
 const PACKAGE_FOLDER = fileURLToPath(new URL("..", import.meta.url));
 const SCRIPTED_MODEL = fileURLToPath(new URL("support/scripted-model.ts", import.meta.url));
 const PI = join(PACKAGE_FOLDER, "node_modules/.bin/pi");
+const execFileAsync = promisify(execFile);
+
+/** Packs the package as a registry would get it, and unpacks it into a folder without node_modules. */
+async function unpackArchive() {
+  const folder = await mkdtemp(join(tmpdir(), "pi-self-compact-archive-"));
+
+  after(() => rm(folder, { recursive: true, force: true }));
+
+  const packed = await execFileAsync("pnpm", ["pack", "--pack-destination", folder, "--json"], { cwd: PACKAGE_FOLDER });
+  const { filename, files }: { filename: string; files: { path: string }[] } = JSON.parse(packed.stdout);
+
+  await execFileAsync("tar", ["-xzf", filename, "-C", folder]);
+
+  return { folder: join(folder, "package"), files: files.map((file) => file.path) };
+}
+
+const ARCHIVE = await unpackArchive();
 
 interface PiRun {
   readonly exitCode: number | null;
@@ -25,7 +43,7 @@ async function jsonLines(file: string) {
     .map((line) => JSON.parse(line));
 }
 
-/** Installs the package into an agent folder of its own, and runs one prompt in a pi process. */
+/** Installs the unpacked archive into an agent folder of its own, and runs one prompt in a pi process. */
 async function runInPi(context: TestContext, steps: readonly ScriptedStep[], codemode: "off" | "on" | "only") {
   const agentFolder = await mkdtemp(join(tmpdir(), "pi-self-compact-agent-"));
   const workFolder = join(agentFolder, "work");
@@ -64,7 +82,7 @@ async function runInPi(context: TestContext, steps: readonly ScriptedStep[], cod
     }),
   );
 
-  const install = await run("install", PACKAGE_FOLDER);
+  const install = await run("install", ARCHIVE.folder);
 
   assert.equal(install.exitCode, 0, install.stderr);
 
@@ -149,3 +167,29 @@ for (const codemode of ["off", "on", "only"] as const) {
     assert.ok(types.indexOf("custom") < types.indexOf("compaction") && types.indexOf("compaction") < types.indexOf("custom_message"));
   });
 }
+
+test("the package archive holds the extension, its handoff prompt, its license and the configuration page its README links to", () => {
+  assert.deepEqual(ARCHIVE.files.toSorted(), [
+    "LICENSE",
+    "README.md",
+    "docs/configuration.md",
+    "index.ts",
+    "package.json",
+    "prompts/handoff.md",
+    "src/command.ts",
+    "src/compaction-cycle.ts",
+    "src/compaction-log.ts",
+    "src/config.ts",
+    "src/context-reading.ts",
+    "src/draft.ts",
+    "src/files.ts",
+    "src/handoff-requests.ts",
+    "src/handoff.ts",
+    "src/menu.ts",
+    "src/messages.ts",
+    "src/recall.ts",
+    "src/settings.ts",
+    "src/thresholds.ts",
+    "src/view-context.ts",
+  ]);
+});
