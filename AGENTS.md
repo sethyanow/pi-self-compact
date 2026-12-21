@@ -4,6 +4,7 @@ A pi extension that lets the agent compact its own context. The repo root is the
 
 ## Commands
 
+- `mise trust`: Review `mise.toml` and trust it before setup in a fresh clone
 - `mise run setup`: Install the pinned tools and the pre-commit hook
 - `mise run format`: Apply formatting with Biome
 - `mise run lint`: Run every lint check
