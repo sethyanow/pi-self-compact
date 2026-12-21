@@ -36,9 +36,9 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.8",
-    "@earendil-works/pi-ai": "1.8.0",
-    "@earendil-works/pi-coding-agent": "1.8.0",
-    "@earendil-works/pi-tui": "1.8.0",
+    "@earendil-works/pi-ai": "1.10.0",
+    "@earendil-works/pi-coding-agent": "1.10.0",
+    "@earendil-works/pi-tui": "1.10.0",
     "@oxlint/plugins": "1.94.0",
     "@types/node": "26.6.6",
     "knip": "6.47.0",
