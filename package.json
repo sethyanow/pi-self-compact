@@ -1,10 +1,28 @@
 {
-  "name": "pi-self-compact",
+  "name": "@sethyanow/pi-self-compact",
   "version": "0.1.0",
   "private": true,
   "description": "Lets the agent in a pi session compact its own context and carry on from a handoff that it wrote itself.",
+  "keywords": [
+    "pi-package"
+  ],
+  "homepage": "https://github.com/sethyanow/pi-self-compact#readme",
+  "bugs": {
+    "url": "https://github.com/sethyanow/pi-self-compact/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sethyanow/pi-self-compact.git"
+  },
   "license": "MIT",
   "type": "module",
+  "files": [
+    "index.ts",
+    "src/*.ts",
+    "!src/*.test.ts",
+    "prompts/handoff.md",
+    "docs/configuration.md"
+  ],
   "packageManager": "pnpm@12.21.0",
   "peerDependencies": {
     "@earendil-works/pi-coding-agent": "*",
@@ -18,9 +36,9 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.8",
-    "@earendil-works/pi-ai": "1.8.0",
-    "@earendil-works/pi-coding-agent": "1.8.0",
-    "@earendil-works/pi-tui": "1.8.0",
+    "@earendil-works/pi-ai": "1.10.0",
+    "@earendil-works/pi-coding-agent": "1.10.0",
+    "@earendil-works/pi-tui": "1.10.0",
     "@oxlint/plugins": "1.94.0",
     "@types/node": "26.6.6",
     "knip": "6.47.0",
