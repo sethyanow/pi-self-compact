@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="300" viewBox="0 0 800 300" role="img" aria-labelledby="title desc">
+  <title id="title">Pi's summary loses a decision, and recall_context gets it back exactly</title>
+  <desc id="desc">An invented exchange. The user's message c6f99f94 says to retry failed uploads 3 times, 2 s apart, and never retry a 4xx. After compaction, Pi's summary only says that the user asked for retries. The agent's handoff cites c6f99f94. The agent calls recall_context with that id and reads the message word for word.</desc>
+  <style>
+    .page { fill: #f6f8fa; }
+    .box { fill: #ffffff; stroke: #d0d7de; }
+    .cited { fill: #ffffff; stroke: #0969da; }
+    .head { fill: #59636e; font: 600 13px system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .label { fill: #59636e; font: 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .text { fill: #1f2328; font: 13px system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .code { fill: #1f2328; font: 12.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .id { fill: #0969da; }
+    .lost { fill: #9a6700; font: italic 12px system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .kept { fill: #1a7f37; font: italic 12px system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .arrow { stroke: #59636e; stroke-width: 1.5; fill: none; }
+    .tip { fill: #59636e; }
+    @media (prefers-color-scheme: dark) {
+      .page { fill: #161b22; }
+      .box, .cited { fill: #0d1117; }
+      .box { stroke: #30363d; }
+      .cited { stroke: #4493f8; }
+      .head, .label { fill: #9198a1; }
+      .text, .code { fill: #e6edf3; }
+      .id { fill: #4493f8; }
+      .lost { fill: #d29922; }
+      .kept { fill: #3fb950; }
+      .arrow { stroke: #9198a1; }
+      .tip { fill: #9198a1; }
+    }
+  </style>
+  <rect class="page" width="800" height="300" rx="8"/>
+
+  <text class="head" x="16" y="34">1 · Before compaction</text>
+  <text class="head" x="284" y="34">2 · After compaction</text>
+  <text class="head" x="552" y="34">3 · Exact recall</text>
+
+  <rect class="box" x="16.5" y="112.5" width="232" height="110" rx="6"/>
+  <text class="label" x="30" y="138">user · <tspan class="id">c6f99f94</tspan></text>
+  <text class="text" x="30" y="164">Retry failed uploads 3 times,</text>
+  <text class="text" x="30" y="184">2 s apart, and never retry</text>
+  <text class="text" x="30" y="204">a 4xx.</text>
+
+  <rect class="box" x="284.5" y="50.5" width="232" height="110" rx="6"/>
+  <text class="label" x="298" y="76">Pi's summary</text>
+  <text class="text" x="298" y="102">The user asked for retries</text>
+  <text class="text" x="298" y="122">on failed uploads.</text>
+  <text class="lost" x="298" y="142">The numbers are gone.</text>
+
+  <rect class="cited" x="284.5" y="174.5" width="232" height="110" rx="6"/>
+  <text class="label" x="298" y="200">The agent's handoff</text>
+  <text class="text" x="298" y="226">Upload retries: the exact rule</text>
+  <text class="text" x="298" y="246">is in <tspan class="code id">c6f99f94</tspan>. Recall it</text>
+  <text class="text" x="298" y="266">before coding.</text>
+
+  <rect class="box" x="552.5" y="50.5" width="232" height="84" rx="6"/>
+  <text class="code" x="566" y="80">recall_context({</text>
+  <text class="code" x="581" y="99">ids: [<tspan class="id">"c6f99f94"</tspan>]</text>
+  <text class="code" x="566" y="118">})</text>
+
+  <rect class="box" x="552.5" y="158.5" width="232" height="126" rx="6"/>
+  <text class="label" x="566" y="184">user · <tspan class="id">c6f99f94</tspan></text>
+  <text class="text" x="566" y="210">Retry failed uploads 3 times,</text>
+  <text class="text" x="566" y="230">2 s apart, and never retry</text>
+  <text class="text" x="566" y="250">a 4xx.</text>
+  <text class="kept" x="566" y="270">Word for word.</text>
+
+  <path class="arrow" d="M253 167 H277"/>
+  <path class="tip" d="M281 167 l-7 -4 v8 z"/>
+  <path class="arrow" d="M521 229 H534 V92 H545"/>
+  <path class="tip" d="M549 92 l-7 -4 v8 z"/>
+  <path class="arrow" d="M668 139 V151"/>
+  <path class="tip" d="M668 155 l-4 -7 h8 z"/>
+</svg>
